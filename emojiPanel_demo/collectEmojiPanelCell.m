@@ -56,7 +56,7 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
     self.emojiCollectionView = [[UICollectionView alloc]initWithFrame:CGRectZero collectionViewLayout:self.layout];
     self.emojiCollectionView.frame = self.contentView.bounds;
 //    NSLog(@" 1 self.contentView.bounds = %@", NSStringFromCGRect(self.contentView.bounds));
-    self.emojiCollectionView.backgroundColor = [UIColor systemBlueColor];
+//    self.emojiCollectionView.backgroundColor = [UIColor systemBlueColor];
     self.emojiCollectionView.alwaysBounceVertical = YES;
     
     self.emojiCollectionView.dataSource = self;
@@ -69,22 +69,21 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
 
 // todo：就把下层传过来的数据，配置到属性中
 -(void)configWithEmojis:(NSArray<emojiItem *> *)items{
-    // !items  ;  [items count] == 0
-    if(items == nil){
+    // 数据验证
+    if(items == nil || items.count == 0){
         self.EmojiItems = @[];
+    } else {
+        self.EmojiItems = items;
     }
-    self.EmojiItems = items;
-//    self.EmojiItems = items ?: @[];
     
-    //
     [self.emojiCollectionView reloadData];
 }
 
 
-//- (void)layoutSubviews {
-//    [super layoutSubviews];
-//    self.emojiCollectionView.frame = self.contentView.bounds;
-//}
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    self.emojiCollectionView.frame = self.contentView.bounds;
+}
 
 
 #pragma mark - 数据源方法
@@ -103,16 +102,24 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
     
     UICollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:indentifier_collectEmojiCell forIndexPath:indexPath];
 
+    // 删除上一次的 cell 视图
+    for(UIView *sub in cell.contentView.subviews){
+        [sub removeFromSuperview];
+    }
+
+    
     // 设置每个 cell
     //     创建初始化 view
     UIView *view = [[UIView alloc] init];
     view.frame = cell.contentView.bounds;
-    view.backgroundColor = [UIColor systemRedColor];
+//    view.backgroundColor = [UIColor systemRedColor];
     //     设置数据
-//    NSString *imageName = [NSString stringWithFormat:@"", self.EmojiItems[indexPath.item].value];
     UIImage * image = [UIImage imageNamed:self.EmojiItems[indexPath.item].value];
     UIImageView *imageview = [[UIImageView alloc]initWithImage:image];
+    imageview.frame = view.bounds;
+    imageview.contentMode = UIViewContentModeScaleAspectFit;
     [view addSubview:imageview];
+    [cell.contentView addSubview:view];
     
     return cell;
 }

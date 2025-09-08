@@ -62,11 +62,11 @@
       {"desc": "樱桃", "value": "🍒"}
   ],
   "huohuaCustomEmojis": [
-    {"desc": "dog", "value": "/images/dog.png"},
-    {"desc": "cat", "value": "/images/cat.png"}
+    {"desc": "dog", "value": "dog"},
+    {"desc": "cat", "value": "cat"}
   ],
   "collectEmojis": [
-    {"desc": "hungry", "value": "/images/hungry.png"},
-    {"desc": "sleeping", "value": "/images/sleeping.png"}
+    {"desc": "hungry", "value": "hungry"},
+    {"desc": "sleeping", "value": "sleeping"}
   ]
 }

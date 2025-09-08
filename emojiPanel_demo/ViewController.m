@@ -16,7 +16,7 @@ static NSString *const indentifier_emojiCell = @"emojiCell";
 static NSString *const indentifier_huohuaEmojiCell = @"huohuaEmojiCell";
 static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
 
-@interface ViewController () <UICollectionViewDelegate, UICollectionViewDataSource>
+@interface ViewController () <UICollectionViewDelegate, UICollectionViewDataSource, UITextFieldDelegate>
 
 // 装表情包的三个 cell 的 collectionview
 @property(nonatomic, strong) UICollectionView * collectionView;
@@ -24,6 +24,14 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
 @property(nonatomic, strong) UICollectionViewFlowLayout *layout;
 // 装三个按钮的 view
 @property(nonatomic, strong) UIView *emojiBtnView;
+// 系统表情
+@property(nonatomic, strong) UIButton *systemEmojiBtn;
+// 火花表情
+@property(nonatomic, strong) UIButton *huohuaEmojiBtn;
+// 收藏表情
+@property(nonatomic, strong) UIButton *collectEmojiBtn;
+// 删除的 btn
+@property(nonatomic, strong) UIButton *deleteBtn;
 // 这个表情包面板里顶部的距离
 @property(nonatomic, assign) NSInteger disFromTop;
 // 装按钮的这个 view 的高度
@@ -32,6 +40,14 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
 @property(nonatomic, assign) NSInteger numbersOf_emojiTypes;
 // 数据 model 的属性
 @property(nonatomic, strong) emojiPanelModel *emojiDataModel;
+// 上面输入的 view
+@property(nonatomic, strong) UIView *textInputBarView;
+// 输入框
+@property(nonatomic, strong) UITextField *textField;
+// 发送的按钮
+@property(nonatomic, strong) UIButton *pushBtn;
+// 切换按钮
+@property(nonatomic, strong) UIButton *changeBtn;
 
 @end
 
@@ -48,6 +64,7 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
     [self setupLayout];
     [self setupCollectionView];
     [self setupEmojiBtnView];
+    [self setupTextInputBar];
     
     [self loadEmojiData];
     
@@ -126,18 +143,123 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
     // temp 用来设置高度的，先在这不管
 //    CGFloat bottom = self.view.safeAreaInsets.bottom;
     
-    // 3. emojiBtnview
+    // 1. emojiBtnview
     self.emojiBtnView = [[UIView alloc]init];
-    self.emojiBtnView.frame= CGRectMake(0,
+    self.emojiBtnView.frame = CGRectMake(0,
                                         self.disFromTop + self.collectionView.frame.size.height,
                                         self.view.bounds.size.width,
                                         self.btnViewHeight);
-    self.emojiBtnView.backgroundColor = [UIColor systemBlueColor];
+    self.emojiBtnView.backgroundColor = [UIColor systemBackgroundColor];
     [self.view addSubview:self.emojiBtnView];
 //    NSLog(@"emojiView size = %@", NSStringFromCGRect(self.emojiBtnView.bounds));
+    
+    // 2. btn 
+    CGFloat btnWidthHeight = 60;
+    CGFloat disFromLeft = 10;
+    
+    self.systemEmojiBtn = [UIButton buttonWithType:UIButtonTypeCustom];
+    // 位置相对父视图
+    self.systemEmojiBtn.frame = CGRectMake(disFromLeft,
+                                           0,
+                                           btnWidthHeight,
+                                           btnWidthHeight);
+    [self.systemEmojiBtn setTitle:@"系统" forState:UIControlStateNormal];
+//    self.systemEmojiBtn setBackgroundImage: forState: ];
+    [self.systemEmojiBtn setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
+    [self.emojiBtnView addSubview:self.systemEmojiBtn];
+    
+    
+    self.huohuaEmojiBtn = [UIButton buttonWithType:UIButtonTypeCustom];
+    self.huohuaEmojiBtn.frame = CGRectMake(disFromLeft + btnWidthHeight,
+                                           0,
+                                           btnWidthHeight,
+                                           btnWidthHeight);
+    [self.huohuaEmojiBtn setTitle:@"💥" forState:UIControlStateNormal];
+    [self.huohuaEmojiBtn setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
+    [self.emojiBtnView addSubview:self.huohuaEmojiBtn];
+    
+    
+    self.collectEmojiBtn = [UIButton buttonWithType:UIButtonTypeCustom];
+    self.collectEmojiBtn.frame = CGRectMake(disFromLeft + btnWidthHeight * 2,
+                                           0,
+                                           btnWidthHeight,
+                                           btnWidthHeight);
+    [self.collectEmojiBtn setTitle:@"收藏" forState:UIControlStateNormal];
+    [self.collectEmojiBtn setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
+    [self.emojiBtnView addSubview:self.collectEmojiBtn];
+    
+    
+    // 事件
+    [self.systemEmojiBtn addTarget:self action:@selector(systemEmojiBtnTapped) forControlEvents:UIControlEventTouchUpInside];
+    [self.huohuaEmojiBtn addTarget:self action:@selector(huohuaEmojiBtnTapped) forControlEvents:UIControlEventTouchUpInside];
+    [self.collectEmojiBtn addTarget:self action:@selector(collectEmojiBtnTapped) forControlEvents:UIControlEventTouchUpInside];
+    
+    
+    
+    self.deleteBtn = [UIButton buttonWithType:UIButtonTypeCustom];
+    self.deleteBtn.frame = CGRectMake(self.emojiBtnView.frame.size.width - btnWidthHeight - 10,
+                                           0,
+                                           btnWidthHeight,
+                                           btnWidthHeight);
+    [self.deleteBtn setTitle:@"删除" forState:UIControlStateNormal];
+    [self.deleteBtn setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
+    [self.emojiBtnView addSubview:self.deleteBtn];
+    
+    
+    
 }
 
 
+- (void)setupTextInputBar{
+    self.textInputBarView = [[UIView alloc]init];
+    self.textInputBarView.frame = CGRectMake(0, self.disFromTop - 50, self.view.bounds.size.width,  50);
+    self.textInputBarView.backgroundColor = [UIColor systemBackgroundColor];
+    
+    [self.view addSubview:self.textInputBarView];
+    
+    // 1. 输入框
+    self.textField = [[UITextField alloc]init];
+    self.textField.frame = CGRectMake(8,
+                                      5,
+                                      self.textInputBarView.frame.size.width - 150,
+                                      40);
+//    self.textField.center = self.textInputBarView.center;
+//    self.textField.backgroundColor = [UIColor systemRedColor];
+    self.textField.placeholder = @"请输入";
+    self.textField.borderStyle = UITextBorderStyleRoundedRect;
+    self.textField.delegate = self;
+    [self.textInputBarView addSubview:self.textField];
+    
+    // 2. 发送按钮
+    self.pushBtn = [UIButton buttonWithType:UIButtonTypeCustom];
+    self.pushBtn.frame = CGRectMake(self.textInputBarView.frame.size.width - 80,
+                                    5,
+                                    70,
+                                    40);
+    
+    [self.pushBtn setTitle:@"发送" forState:UIControlStateNormal];
+    [self.pushBtn setTitle:@"已发送" forState:UIControlStateHighlighted];
+    [self.pushBtn setBackgroundColor:[UIColor systemGrayColor]];
+    
+    self.pushBtn.layer.cornerRadius = 6;
+    self.pushBtn.layer.borderWidth = 1;
+    self.pushBtn.layer.borderColor = [UIColor systemGrayColor].CGColor;
+
+    [self.textInputBarView addSubview:self.pushBtn];
+    
+    
+    // 3. 切换按钮
+    self.changeBtn = [UIButton buttonWithType:UIButtonTypeCustom];
+    self.changeBtn.frame = CGRectMake(self.textField.frame.size.width + 14,
+                                    5,
+                                    50,
+                                    40);
+    
+    [self.changeBtn setTitle:@"切换" forState:UIControlStateNormal];
+    [self.changeBtn setBackgroundColor:[UIColor systemGrayColor]];
+
+    [self.textInputBarView addSubview:self.changeBtn];
+}
 
 
 - (void)loadEmojiData{
@@ -175,6 +297,38 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
 }
 
 
+
+#pragma mark - textfield 的
+- (BOOL)textFieldShouldBeginEditing:(UITextField *)textField{
+    return NO;
+}
+
+
+
+#pragma mark - 面板的切换函数
+- (void)systemEmojiBtnTapped {
+    NSIndexPath *indexPath = [NSIndexPath indexPathForItem:0 inSection:0];
+    [self.collectionView scrollToItemAtIndexPath:indexPath
+                                atScrollPosition:UICollectionViewScrollPositionCenteredHorizontally
+                                        animated:YES];
+}
+
+- (void)huohuaEmojiBtnTapped {
+    NSIndexPath *indexPath = [NSIndexPath indexPathForItem:1 inSection:0];
+    [self.collectionView scrollToItemAtIndexPath:indexPath
+                                atScrollPosition:UICollectionViewScrollPositionCenteredHorizontally
+                                        animated:YES];
+}
+
+- (void)collectEmojiBtnTapped {
+    NSIndexPath *indexPath = [NSIndexPath indexPathForItem:2 inSection:0];
+    [self.collectionView scrollToItemAtIndexPath:indexPath
+                                atScrollPosition:UICollectionViewScrollPositionCenteredHorizontally
+                                        animated:YES];
+}
+
+
+
 #pragma mark - uicollectionviewDatasource
 
 // 只有一个分组
@@ -190,9 +344,7 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
 }
 
 
-/*
-   1. 重用 定义 cell
- */
+// 重用 定义 cell
 - (__kindof UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath{
     
     // todo: 根据数据源，调用不同的 panelcell 的数据设置函数，将数据传入

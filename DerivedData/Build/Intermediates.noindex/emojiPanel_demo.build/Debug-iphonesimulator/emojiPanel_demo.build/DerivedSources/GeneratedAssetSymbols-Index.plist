@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>colors</key>
+	<array/>
+	<key>images</key>
+	<array>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/xckj/Downloads/my_code_ios/emojiPanel_demo/emojiPanel_demo/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameCat</string>
+			<key>relativePath</key>
+			<string>./cat.imageset</string>
+			<key>swiftSymbol</key>
+			<string>cat</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/xckj/Downloads/my_code_ios/emojiPanel_demo/emojiPanel_demo/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameDog</string>
+			<key>relativePath</key>
+			<string>./dog.imageset</string>
+			<key>swiftSymbol</key>
+			<string>dog</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/xckj/Downloads/my_code_ios/emojiPanel_demo/emojiPanel_demo/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameHungry</string>
+			<key>relativePath</key>
+			<string>./hungry.imageset</string>
+			<key>swiftSymbol</key>
+			<string>hungry</string>
+		</dict>
+		<dict>
+			<key>catalogPath</key>
+			<string>/Users/xckj/Downloads/my_code_ios/emojiPanel_demo/emojiPanel_demo/Assets.xcassets</string>
+			<key>objcSymbol</key>
+			<string>ACImageNameSleeping</string>
+			<key>relativePath</key>
+			<string>./sleeping.imageset</string>
+			<key>swiftSymbol</key>
+			<string>sleeping</string>
+		</dict>
+	</array>
+	<key>symbols</key>
+	<array/>
+</dict>
+</plist>

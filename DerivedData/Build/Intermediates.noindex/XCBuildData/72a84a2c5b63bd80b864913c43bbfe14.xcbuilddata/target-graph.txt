@@ -1,0 +1,2 @@
+Target dependency graph (1 target)
+Target 'emojiPanel_demo' in project 'emojiPanel_demo' (no dependencies)

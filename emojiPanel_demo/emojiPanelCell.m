@@ -60,7 +60,7 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
     self.emojiCollectionView.frame = self.contentView.bounds;
 //    NSLog(@" 1 self.contentView.bounds = %@", NSStringFromCGRect(self.contentView.bounds));
     
-    self.emojiCollectionView.backgroundColor = [UIColor systemOrangeColor];
+//    self.emojiCollectionView.backgroundColor = [UIColor systemOrangeColor];
     self.emojiCollectionView.alwaysBounceVertical = YES;
     
     self.emojiCollectionView.delegate = self;
@@ -75,21 +75,20 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
 
 // todo：就把下层传过来的数据，配置到属性中
 -(void)configWithEmojis:(NSArray<emojiItem *> *)items{
-    // !items  ;  [items count] == 0
-    if(items == nil){
+    // 数据验证
+    if(items == nil || items.count == 0){
         self.EmojiItems = @[];
+    } else {
+        self.EmojiItems = items;
     }
-    self.EmojiItems = items;
-//    self.EmojiItems = items ?: @[];
     
-    //
     [self.emojiCollectionView reloadData];
 }
 
-//- (void)layoutSubviews {
-//    [super layoutSubviews];
-//    self.emojiCollectionView.frame = self.contentView.bounds;
-//}
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    self.emojiCollectionView.frame = self.contentView.bounds;
+}
 
 
 
@@ -109,7 +108,8 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
     
     UICollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:indentifier_emojiCell forIndexPath:indexPath];
     
-    for (UIView *sub in cell.contentView.subviews) {
+    // 删除上一次的 cell 视图
+    for(UIView *sub in cell.contentView.subviews){
         [sub removeFromSuperview];
     }
 
