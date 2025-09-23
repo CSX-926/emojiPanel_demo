@@ -100,21 +100,31 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
         [sub removeFromSuperview];
     }
 
-    // 设置每个 cell
-    //     创建初始化 view
+    // 设置每个 cell，图片
     UIView *view = [[UIView alloc] init];
     view.frame = cell.contentView.bounds; // 这个 view 和 cell 一样大
     
-    //     设置数据
     UIImage * image = [UIImage imageNamed:self.EmojiItems[indexPath.item].value];
     UIImageView *imageview = [[UIImageView alloc]initWithImage:image];
     imageview.frame = view.bounds;
     imageview.contentMode = UIViewContentModeScaleAspectFit;
     
     [view addSubview:imageview];
+    
     [cell.contentView addSubview:view];
     
     return cell;
+}
+
+
+
+- (void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    emojiItem *theSelectedEmoji = self.EmojiItems[indexPath.item];
+    if([self.delegate respondsToSelector:@selector(huohuaEmojiPanelCell:didSelectEmoji:)]){
+        [self.delegate huohuaEmojiPanelCell:self didSelectEmoji:theSelectedEmoji];
+        
+    }
 }
 
 @end

@@ -124,4 +124,17 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
     return cell;
 }
 
+
+
+
+- (void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    // 1. 取出
+    emojiItem * theSelectedEmoji = self.EmojiItems[indexPath.item];
+    // 2. 调用代理函数，传递
+    if([self.delegate respondsToSelector:@selector(collectEmojiPanelCell:didSelectEmoji:)]){
+        [self.delegate collectEmojiPanelCell:self didSelectEmoji:theSelectedEmoji];
+    }
+}
+
+
 @end

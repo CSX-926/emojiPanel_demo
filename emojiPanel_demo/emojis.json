@@ -62,8 +62,8 @@
       {"desc": "樱桃", "value": "🍒"}
   ],
   "huohuaCustomEmojis": [
-    {"desc": "dog", "value": "dog"},
-    {"desc": "cat", "value": "cat"}
+    {"desc": "[dog]", "value": "dog"},
+    {"desc": "[cat]", "value": "cat"}
   ],
   "collectEmojis": [
     {"desc": "hungry", "value": "hungry"},

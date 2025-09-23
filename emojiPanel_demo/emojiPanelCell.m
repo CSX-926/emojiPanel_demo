@@ -126,4 +126,20 @@ static NSString *const indentifier_collectEmojiCell = @"collectEmojiCell";
     return cell;
 }
 
+
+
+// 表情包面板中的 collectionview 的 delegate 对象
+// collectionview 里面发生点击事件，就是调用这个函数，可以获取到具体点击的 emoji
+// 在这个函数里面调用代理函数，将这个 emoji 传出去
+- (void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    // 1. 取出
+    emojiItem * theSelectedEmoji = self.EmojiItems[indexPath.item];
+    // 2. 调用代理函数，传递
+    if([self.delegate respondsToSelector:@selector(emojiPanelCell:didSelectEmoji:)]){
+        [self.delegate emojiPanelCell:self didSelectEmoji:theSelectedEmoji];
+    }
+}
+
+
+
 @end
